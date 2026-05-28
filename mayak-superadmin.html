@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mayak RMS — İdarəetmə Mərkəzi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ── PRIMARY: teal + white ── */
+  --teal:#144e51; --teal-700:#0e3a3c; --teal-600:#144e51; --teal-500:#1c6b6f;
+  --teal-400:#2c8a8f; --teal-300:#5aa9ad; --teal-200:#a8d0d2; --teal-100:#d6e8e9;
+  --teal-50:#eef5f5; --teal-tint:#f4f9f9;
+  --ink:#0f2628; --ink2:#33504f; --muted:#6b8385; --muted2:#92a8a8;
+  --line:#e4eded; --line2:#eef4f4; --bg:#ffffff; --bg2:#f6fafa; --card:#ffffff;
+  --gold:#b08642; --gold-soft:#f4ecdf;
+  --green:#1f9d6b; --green-bg:#e7f5ef;
+  --amber:#c08a16; --amber-bg:#fbf2dc;
+  --red:#c0453b; --red-bg:#fbe9e7;
+  --blue:#2f6fb0; --blue-bg:#e8f0f8;
+  --purple:#6d5bb5; --purple-bg:#eeeafa;
+  --r-sm:8px; --r-md:12px; --r-lg:18px; --r-xl:26px;
+  --shadow-sm:0 1px 2px rgba(15,38,40,.04),0 1px 3px rgba(15,38,40,.06);
+  --shadow:0 4px 14px rgba(15,38,40,.06),0 2px 6px rgba(15,38,40,.04);
+  --shadow-lg:0 18px 48px rgba(15,38,40,.12),0 6px 16px rgba(15,38,40,.06);
+  --sb:268px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg2);color:var(--ink);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--teal-100);border-radius:6px;border:2px solid var(--bg2)}
+::-webkit-scrollbar-thumb:hover{background:var(--teal-200)}
+::selection{background:var(--teal-100);color:var(--teal-700)}
+
+/* ── TYPE ── */
+.serif{font-family:'Fraunces',serif}
+.mono{font-family:'JetBrains Mono',monospace}
+.h1{font-family:'Fraunces',serif;font-size:32px;font-weight:600;line-height:1.15;letter-spacing:-.01em;color:var(--ink)}
+.h2{font-family:'Fraunces',serif;font-size:23px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.h3{font-size:15px;font-weight:600;color:var(--ink)}
+.h4{font-size:13px;font-weight:600;color:var(--ink2)}
+.sm{font-size:13px;color:var(--muted)}.xs{font-size:11px;color:var(--muted2)}
+.tealc{color:var(--teal)}.grn{color:var(--green)}.rd{color:var(--red)}.amb{color:var(--amber)}.bl{color:var(--blue)}.mut{color:var(--muted)}.gld{color:var(--gold)}
+.fw5{font-weight:500}.fw6{font-weight:600}.fw7{font-weight:700}
+
+/* ── LAYOUT ── */
+.shell{display:flex;min-height:100vh}
+
+/* ── SIDEBAR ── */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sb);background:var(--teal);display:flex;flex-direction:column;z-index:100;overflow-y:auto;transition:transform .32s cubic-bezier(.4,0,.2,1)}
+.sidebar::-webkit-scrollbar{width:5px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border:none}
+.sb-logo{padding:24px 22px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo-mark{display:flex;align-items:center;gap:11px}
+.logo-icon{width:40px;height:40px;background:linear-gradient(135deg,#fff,var(--teal-50));border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.logo-icon svg{width:21px;height:21px}
+.logo-txt{font-family:'Fraunces',serif;font-size:19px;font-weight:600;color:#fff;line-height:1}
+.logo-sub{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal-200);margin-top:3px;font-weight:600}
+.nav-scroll{flex:1;padding:14px 12px 8px}
+.nav-cap{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.4);font-weight:700;padding:14px 12px 7px}
+.nav-item{display:flex;align-items:center;gap:12px;padding:10px 13px;border-radius:var(--r-md);color:rgba(255,255,255,.72);cursor:pointer;font-size:13.5px;font-weight:500;transition:all .16s;position:relative;margin-bottom:2px}
+.nav-item:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-item.active{background:rgba(255,255,255,.13);color:#fff;font-weight:600}
+.nav-item.active::before{content:'';position:absolute;left:-12px;top:50%;transform:translateY(-50%);width:3px;height:20px;background:var(--teal-200);border-radius:0 3px 3px 0}
+.nav-ico{width:20px;text-align:center;font-size:15px;opacity:.85;flex-shrink:0}
+.nav-item.active .nav-ico{opacity:1}
+.nav-badge{margin-left:auto;background:var(--gold);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px}
+.nav-badge.rd{background:var(--red)}
+.sb-foot{padding:14px;border-top:1px solid rgba(255,255,255,.08)}
+.sb-user{display:flex;align-items:center;gap:11px;padding:9px;border-radius:var(--r-md);cursor:pointer;transition:background .16s}
+.sb-user:hover{background:rgba(255,255,255,.08)}
+.sb-av{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--gold),#8a652d);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;flex-shrink:0}
+.sb-un{font-size:13px;font-weight:600;color:#fff;line-height:1.2}
+.sb-ur{font-size:11px;color:var(--teal-200)}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sb);flex:1;min-height:100vh;display:flex;flex-direction:column;min-width:0}
+
+/* ── TOPBAR ── */
+.topbar{position:sticky;top:0;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);z-index:50}
+.tb-l{display:flex;align-items:center;gap:14px;min-width:0}
+.tb-burger{display:none;width:40px;height:40px;border-radius:10px;background:var(--teal-50);border:1px solid var(--line);color:var(--teal);font-size:18px;cursor:pointer;align-items:center;justify-content:center}
+.tb-title{font-family:'Fraunces',serif;font-size:19px;font-weight:600;color:var(--ink);white-space:nowrap}
+.tb-sub{font-size:12px;color:var(--muted);margin-top:1px}
+.tb-r{display:flex;align-items:center;gap:9px}
+.tb-search{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r-md);padding:9px 14px;width:240px;cursor:text;transition:all .16s}
+.tb-search:focus-within{border-color:var(--teal-300);background:#fff;box-shadow:0 0 0 3px var(--teal-50)}
+.tb-search input{border:none;background:none;outline:none;font-family:inherit;font-size:13px;color:var(--ink);width:100%}
+.tb-search input::placeholder{color:var(--muted2)}
+.tb-kbd{font-size:10px;color:var(--muted2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-family:'JetBrains Mono',monospace}
+.ico-btn{width:40px;height:40px;border-radius:11px;background:var(--bg2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:all .16s;position:relative;color:var(--ink2)}
+.ico-btn:hover{background:var(--teal-50);border-color:var(--teal-200);color:var(--teal)}
+.ndot{position:absolute;top:8px;right:9px;width:8px;height:8px;background:var(--red);border-radius:50%;border:2px solid #fff}
+
+/* ── CONTENT ── */
+.content{flex:1;padding:28px;max-width:1480px;width:100%;margin:0 auto}
+.section{display:none;animation:fadeUp .34s cubic-bezier(.2,.7,.3,1)}
+.section.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:14px}
+.section-title{font-family:'Fraunces',serif;font-size:27px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.section-desc{font-size:13.5px;color:var(--muted);margin-top:5px}
+
+/* ── CARD ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow-sm);transition:box-shadow .22s,transform .22s,border-color .22s}
+.card.hover:hover{box-shadow:var(--shadow);transform:translateY(-2px);border-color:var(--teal-200)}
+.card-pad{padding:22px}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.card-title{font-size:15px;font-weight:600;color:var(--ink)}
+.card-action{font-size:12px;color:var(--teal);font-weight:600;cursor:pointer;background:none;border:none;font-family:inherit}
+.card-action:hover{text-decoration:underline}
+
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ga{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.span2{grid-column:span 2}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.span2{grid-column:auto}}
+@media(max-width:860px){.g2,.g3{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr)}}
+
+/* ── KPI ── */
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden;transition:all .22s}
+.kpi:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.kpi-ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px}
+.kpi-i-teal{background:var(--teal-50);color:var(--teal)}
+.kpi-i-grn{background:var(--green-bg);color:var(--green)}
+.kpi-i-amb{background:var(--amber-bg);color:var(--amber)}
+.kpi-i-bl{background:var(--blue-bg);color:var(--blue)}
+.kpi-i-pur{background:var(--purple-bg);color:var(--purple)}
+.kpi-i-gld{background:var(--gold-soft);color:var(--gold)}
+.kpi-i-rd{background:var(--red-bg);color:var(--red)}
+.kpi-trend{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:20px;display:flex;align-items:center;gap:3px}
+.kpi-up{background:var(--green-bg);color:var(--green)}
+.kpi-down{background:var(--red-bg);color:var(--red)}
+.kpi-val{font-family:'Fraunces',serif;font-size:30px;font-weight:600;color:var(--ink);line-height:1;margin-bottom:5px}
+.kpi-lbl{font-size:12.5px;color:var(--muted);font-weight:500}
+
+/* ── BADGE ── */
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.b-teal{background:var(--teal-50);color:var(--teal)}
+.b-grn{background:var(--green-bg);color:var(--green)}
+.b-amb{background:var(--amber-bg);color:var(--amber)}
+.b-rd{background:var(--red-bg);color:var(--red)}
+.b-bl{background:var(--blue-bg);color:var(--blue)}
+.b-pur{background:var(--purple-bg);color:var(--purple)}
+.b-gld{background:var(--gold-soft);color:var(--gold)}
+.b-gray{background:#eef2f2;color:var(--muted)}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
+.d-grn{background:var(--green)}.d-amb{background:var(--amber)}.d-rd{background:var(--red)}.d-bl{background:var(--blue)}.d-gy{background:var(--muted2)}
+.pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(31,157,107,.4)}60%{box-shadow:0 0 0 6px rgba(31,157,107,0)}}
+
+/* ── BUTTON ── */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:11px 20px;border-radius:var(--r-md);font-size:13.5px;font-weight:600;font-family:inherit;cursor:pointer;transition:all .16s;border:1px solid transparent;text-decoration:none;white-space:nowrap}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 4px 14px rgba(20,78,81,.22)}
+.btn-primary:hover{background:var(--teal-700);transform:translateY(-1px);box-shadow:0 7px 20px rgba(20,78,81,.3)}
+.btn-outline{background:#fff;border-color:var(--line);color:var(--ink2)}
+.btn-outline:hover{border-color:var(--teal-300);color:var(--teal);background:var(--teal-50)}
+.btn-ghost{background:var(--teal-50);color:var(--teal)}
+.btn-ghost:hover{background:var(--teal-100)}
+.btn-gold{background:var(--gold);color:#fff;box-shadow:0 4px 14px rgba(176,134,66,.24)}
+.btn-gold:hover{background:#9a7437;transform:translateY(-1px)}
+.btn-sm{padding:8px 15px;font-size:12.5px;border-radius:var(--r-sm)}
+.btn-xs{padding:5px 11px;font-size:11.5px;border-radius:var(--r-sm)}
+
+/* ── TABLE ── */
+.tw{overflow-x:auto;border-radius:var(--r-md);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead th{text-align:left;padding:12px 16px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:var(--bg2);border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:13px 16px;border-bottom:1px solid var(--line2);color:var(--ink2);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr{transition:background .14s}
+tbody tr:hover{background:var(--teal-tint)}
+.tp{color:var(--ink);font-weight:600}
+
+/* ── PROGRESS ── */
+.prog{height:7px;background:var(--line);border-radius:6px;overflow:hidden}
+.pf{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--teal-400),var(--teal));transition:width 1s cubic-bezier(.2,.7,.3,1)}
+.pf-grn{background:linear-gradient(90deg,#34c187,var(--green))}
+.pf-amb{background:linear-gradient(90deg,#e3ad3e,var(--amber))}
+.pf-rd{background:linear-gradient(90deg,#e06b62,var(--red))}
+
+/* ── AVATAR ── */
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0;background:linear-gradient(135deg,var(--teal-400),var(--teal))}
+.av-gold{background:linear-gradient(135deg,var(--gold),#8a652d)}
+
+/* ── INPUT ── */
+.inp{width:100%;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 14px;color:var(--ink);font-size:13.5px;font-family:inherit;outline:none;transition:all .16s}
+.inp:focus{border-color:var(--teal-300);box-shadow:0 0 0 3px var(--teal-50)}
+.inp::placeholder{color:var(--muted2)}
+select.inp{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b8385' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px}
+.lbl{font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:7px;display:block}
+
+/* ── TOGGLE ── */
+.tog{position:relative;width:46px;height:26px;background:var(--line);border-radius:14px;cursor:pointer;transition:background .22s;flex-shrink:0}
+.tog.on{background:var(--teal)}
+.tog-th{position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:transform .22s cubic-bezier(.4,0,.2,1);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.tog.on .tog-th{transform:translateX(20px)}
+
+/* ── helpers ── */
+.flex{display:flex}.col{flex-direction:column}.ac{align-items:center}.as{align-items:flex-start}.ae{align-items:flex-end}
+.jb{justify-content:space-between}.jc{justify-content:center}.je{justify-content:flex-end}.fw{flex-wrap:wrap}
+.f1{flex:1}.wf{width:100%}.tc{text-align:center}.tr{text-align:right}
+.g4px{gap:4px}.g6{gap:6px}.g8{gap:8px}.g10{gap:10px}.g12{gap:12px}.g14{gap:14px}.g16{gap:16px}.g18{gap:18px}.g20{gap:20px}
+.mb4{margin-bottom:4px}.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb14{margin-bottom:14px}.mb16{margin-bottom:16px}.mb18{margin-bottom:18px}.mb20{margin-bottom:20px}.mb24{margin-bottom:24px}
+.mt6{margin-top:6px}.mt8{margin-top:8px}.mt10{margin-top:10px}.mt12{margin-top:12px}.mt14{margin-top:14px}.mt16{margin-top:16px}.mt20{margin-top:20px}
+.dvd{height:1px;background:var(--line);margin:18px 0}
+.divsoft{height:1px;background:var(--line2);margin:14px 0}
+
+/* ── LIST ROW ── */
+.lr{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--line2)}
+.lr:last-child{border-bottom:none}
+.lr-ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+
+/* ── chart bars ── */
+.bars{display:flex;align-items:flex-end;gap:9px;height:150px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
+.bar{width:100%;max-width:34px;border-radius:7px 7px 0 0;background:linear-gradient(to top,var(--teal),var(--teal-400));transition:height 1s cubic-bezier(.2,.7,.3,1);position:relative;cursor:pointer}
+.bar:hover{filter:brightness(1.1)}
+.bar.alt{background:linear-gradient(to top,var(--gold),#cba35e)}
+.bar-lbl{font-size:10.5px;color:var(--muted);font-weight:600}
+
+/* donut */
+.donut{width:130px;height:130px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.donut::after{content:'';position:absolute;inset:20px;background:#fff;border-radius:50%}
+.donut-c{position:relative;z-index:1;text-align:center}
+
+/* ── parking grid ── */
+.pk-legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.pk-leg{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);font-weight:500}
+.pk-sq{width:14px;height:14px;border-radius:4px}
+.pk-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:7px}
+.pk-s{aspect-ratio:1.7;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:700;font-family:'JetBrains Mono',monospace;cursor:pointer;transition:all .16s;border:1.5px solid transparent}
+.pk-s:hover{transform:scale(1.07);z-index:1}
+.pk-free{background:var(--green-bg);color:var(--green);border-color:rgba(31,157,107,.25)}
+.pk-taken{background:#f4f1f0;color:var(--muted2);border-color:var(--line)}
+.pk-ev{background:var(--blue-bg);color:var(--blue);border-color:rgba(47,111,176,.25)}
+.pk-res{background:var(--amber-bg);color:var(--amber);border-color:rgba(192,138,22,.25)}
+
+/* live cam */
+.cam{aspect-ratio:16/10;border-radius:var(--r-md);background:linear-gradient(135deg,#0e2a2c,#16383a);position:relative;overflow:hidden;cursor:pointer;border:1px solid var(--line)}
+.cam::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,255,255,.015) 3px,rgba(255,255,255,.015) 4px)}
+.cam-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(90,169,173,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(90,169,173,.08) 1px,transparent 1px);background-size:26px 26px}
+.cam-tag{position:absolute;top:9px;left:9px;font-size:10.5px;font-weight:600;color:#fff;background:rgba(0,0,0,.4);padding:3px 9px;border-radius:6px;backdrop-filter:blur(4px);z-index:2}
+.cam-live{position:absolute;top:9px;right:9px;display:flex;align-items:center;gap:5px;font-size:9.5px;font-weight:700;color:#fff;background:rgba(192,69,59,.85);padding:3px 8px;border-radius:6px;z-index:2}
+.cam-rec{width:6px;height:6px;background:#fff;border-radius:50%;animation:pulse 1.4s infinite}
+.cam-ts{position:absolute;bottom:9px;right:9px;font-size:10px;font-family:'JetBrains Mono',monospace;color:rgba(255,255,255,.7);z-index:2}
+.cam-fig{position:absolute;bottom:18%;left:50%;transform:translateX(-50%);width:18px;height:34px;z-index:2}
+
+/* toast */
+.toast-wrap{position:fixed;bottom:26px;right:26px;display:flex;flex-direction:column;gap:10px;z-index:9999}
+.toast{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:var(--r-md);padding:13px 17px;box-shadow:var(--shadow-lg);min-width:280px;animation:toastIn .3s cubic-bezier(.2,.8,.3,1)}
+@keyframes toastIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+.toast-ico{width:36px;height:36px;border-radius:10px;background:var(--teal-50);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.toast-t{font-size:13.5px;font-weight:600;color:var(--ink)}
+.toast-d{font-size:12px;color:var(--muted);margin-top:1px}
+
+/* modal */
+.modal-bg{position:fixed;inset:0;background:rgba(15,38,40,.5);backdrop-filter:blur(3px);z-index:9000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-bg.show{display:flex;animation:fadeUp .2s}
+.modal{background:#fff;border-radius:var(--r-xl);box-shadow:var(--shadow-lg);max-width:560px;width:100%;max-height:90vh;overflow-y:auto;animation:modalIn .32s cubic-bezier(.2,.8,.3,1)}
+@keyframes modalIn{from{opacity:0;transform:scale(.94) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-head{padding:22px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.modal-body{padding:24px}
+.modal-x{width:34px;height:34px;border-radius:9px;background:var(--bg2);border:none;cursor:pointer;font-size:17px;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.modal-x:hover{background:var(--red-bg);color:var(--red)}
+
+/* AI */
+.ai-msg{display:flex;gap:12px;margin-bottom:16px}
+.ai-av{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--teal-400),var(--teal));display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:15px}
+.ai-bubble{background:var(--teal-tint);border:1px solid var(--teal-100);border-radius:0 14px 14px 14px;padding:14px 16px;font-size:13.5px;line-height:1.65;color:var(--ink2);max-width:78%}
+.ai-bubble.user{background:var(--teal);border-color:var(--teal);color:#fff;margin-left:auto;border-radius:14px 0 14px 14px}
+.ai-chip{padding:8px 14px;background:#fff;border:1px solid var(--line);border-radius:20px;font-size:12.5px;color:var(--ink2);cursor:pointer;font-weight:500;transition:all .16s}
+.ai-chip:hover{border-color:var(--teal-300);background:var(--teal-50);color:var(--teal)}
+
+/* timeline */
+.tl{position:relative;padding-left:26px}
+.tl::before{content:'';position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-i{position:relative;margin-bottom:20px}
+.tl-i:last-child{margin-bottom:0}
+.tl-dot{position:absolute;left:-23px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.tl-t{font-size:11px;color:var(--muted2);font-family:'JetBrains Mono',monospace;margin-bottom:2px}
+
+/* seat map */
+.seat-stage{background:linear-gradient(135deg,var(--teal),var(--teal-500));color:#fff;text-align:center;padding:11px;border-radius:8px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:20px;box-shadow:0 8px 20px rgba(20,78,81,.2)}
+.seat-row{display:flex;justify-content:center;gap:6px;margin-bottom:6px}
+.seat{width:24px;height:24px;border-radius:6px 6px 4px 4px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .14s;border:none;font-family:inherit}
+.seat-free{background:var(--teal-50);color:var(--teal-400)}
+.seat-free:hover{background:var(--teal-200);transform:scale(1.12)}
+.seat-sold{background:var(--line);color:var(--muted2);cursor:not-allowed}
+.seat-vip{background:var(--gold-soft);color:var(--gold)}
+.seat-sel{background:var(--teal);color:#fff;transform:scale(1.12)}
+
+/* mini map blocks */
+.mapwrap{position:relative;background:var(--teal-tint);border:1px solid var(--line);border-radius:var(--r-lg);height:340px;overflow:hidden}
+.mblk{position:absolute;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;cursor:pointer;transition:all .18s;color:#fff}
+.mblk:hover{transform:scale(1.04);z-index:2;box-shadow:var(--shadow)}
+
+@media(max-width:980px){
+  :root{--sb:0px}
+  .sidebar{transform:translateX(-100%);width:268px;box-shadow:var(--shadow-lg)}
+  .sidebar.open{transform:translateX(0)}
+  .tb-burger{display:flex}
+  .tb-search{display:none}
+  .content{padding:18px}
+  .sb-backdrop{position:fixed;inset:0;background:rgba(15,38,40,.4);z-index:99;display:none}
+  .sb-backdrop.show{display:block}
+}
+@media(max-width:520px){
+  .g4{grid-template-columns:1fr}
+  .pk-grid{grid-template-columns:repeat(5,1fr)}
+  .topbar{padding:0 16px}
+}
+</style>
+</head>
+<body>
+<div class="sb-backdrop" id="sbBackdrop" onclick="closeSidebar()"></div>
+<div class="shell">
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <div class="logo-mark">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#144e51" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+      </div>
+      <div>
+        <div class="logo-txt">Mayak RMS</div>
+        <div class="logo-sub">Control Center</div>
+      </div>
+    </div>
+  </div>
+  <nav class="nav-scroll">
+    <div class="nav-cap">Əsas</div>
+    <div class="nav-item active" onclick="nav('dashboard',this)"><span class="nav-ico">⊞</span>İdarə Paneli</div>
+    <div class="nav-item" onclick="nav('residents',this)"><span class="nav-ico">◉</span>Sakinlər<span class="nav-badge">2297</span></div>
+    <div class="nav-item" onclick="nav('apartments',this)"><span class="nav-ico">⌂</span>Mənzillər</div>
+    <div class="nav-item" onclick="nav('staff',this)"><span class="nav-ico">⛑</span>Personal</div>
+
+    <div class="nav-cap">Əməliyyatlar</div>
+    <div class="nav-item" onclick="nav('utilities',this)"><span class="nav-ico">⚡</span>Komunal Ödənişlər</div>
+    <div class="nav-item" onclick="nav('parking',this)"><span class="nav-ico">⊡</span>Smart Parkinq</div>
+    <div class="nav-item" onclick="nav('maintenance',this)"><span class="nav-ico">⚙</span>Texniki Xidmət<span class="nav-badge rd">14</span></div>
+    <div class="nav-item" onclick="nav('visitors',this)"><span class="nav-ico">◈</span>Ziyarətçi & QR</div>
+
+    <div class="nav-cap">Obyektlər</div>
+    <div class="nav-item" onclick="nav('sports',this)"><span class="nav-ico">⚽</span>İdman & Rezervasiya</div>
+    <div class="nav-item" onclick="nav('amphi',this)"><span class="nav-ico">◭</span>Amfiteatr & Biletlər</div>
+    <div class="nav-item" onclick="nav('pool',this)"><span class="nav-ico">≈</span>Hovuz & SPA</div>
+    <div class="nav-item" onclick="nav('community',this)"><span class="nav-ico">◎</span>İcma & Tədbirlər</div>
+    <div class="nav-item" onclick="nav('edu',this)"><span class="nav-ico">🎓</span>Məktəb & Bağça</div>
+
+    <div class="nav-cap">Sistemlər</div>
+    <div class="nav-item" onclick="nav('security',this)"><span class="nav-ico">🛡</span>Təhlükəsizlik & CCTV</div>
+    <div class="nav-item" onclick="nav('iot',this)"><span class="nav-ico">⌘</span>IoT & Smart Cihazlar</div>
+    <div class="nav-item" onclick="nav('finance',this)"><span class="nav-ico">₼</span>Maliyyə Hesabatı</div>
+    <div class="nav-item" onclick="nav('ai',this)"><span class="nav-ico">✦</span>AI Mərkəzi</div>
+    <div class="nav-item" onclick="nav('reports',this)"><span class="nav-ico">▤</span>Hesabatlar</div>
+    <div class="nav-item" onclick="nav('settings',this)"><span class="nav-ico">⚙</span>Parametrlər</div>
+  </nav>
+  <div class="sb-foot">
+    <div class="sb-user">
+      <div class="sb-av">AR</div>
+      <div class="f1">
+        <div class="sb-un">Aydın Rəhimov</div>
+        <div class="sb-ur">Super Administrator</div>
+      </div>
+      <span style="color:rgba(255,255,255,.4);font-size:13px">⇲</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<div class="main">
+  <header class="topbar">
+    <div class="tb-l">
+      <button class="tb-burger" onclick="toggleSidebar()">☰</button>
+      <div>
+        <div class="tb-title" id="pageTitle">İdarə Paneli</div>
+        <div class="tb-sub" id="pageSub">Mayak Residence · Real-time icmal</div>
+      </div>
+    </div>
+    <div class="tb-r">
+      <div class="tb-search" onclick="openCmd()">
+        <span style="color:var(--muted2)">⌕</span>
+        <input placeholder="Axtar / əmr..." readonly>
+        <span class="tb-kbd">⌘K</span>
+      </div>
+      <div class="ico-btn" onclick="rmsToast('🔔','Bildirişlər','3 yeni bildiriş var')">🔔<span class="ndot"></span></div>
+      <div class="ico-btn" onclick="nav('ai',document.querySelector('[onclick*=ai]'))">✦</div>
+      <div class="ico-btn" onclick="nav('settings')">⚙</div>
+    </div>
+  </header>
+  <main class="content">
+<!-- ════ DASHBOARD ════ -->
+<section class="section active" id="s-dashboard">
+  <div style="background:linear-gradient(120deg,var(--teal),var(--teal-500));border-radius:var(--r-xl);padding:28px 30px;margin-bottom:24px;color:#fff;position:relative;overflow:hidden">
+    <div style="position:absolute;right:-40px;top:-40px;width:240px;height:240px;background:radial-gradient(circle,rgba(255,255,255,.08),transparent);border-radius:50%"></div>
+    <div class="flex jb fw ac" style="gap:20px;position:relative">
+      <div>
+        <div style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-200);font-weight:600;margin-bottom:8px">Xoş gəlmisiniz, Aydın</div>
+        <div class="serif" style="font-size:28px;font-weight:600;margin-bottom:6px">Bu gün hər şey nəzarət altındadır</div>
+        <div style="color:rgba(255,255,255,.78);font-size:14px">2,297 sakin · 2,340 mənzil · 14 açıq texniki tələb · sistemlər 99.8% işləkdir</div>
+      </div>
+      <div class="flex g10">
+        <button class="btn" style="background:rgba(255,255,255,.15);color:#fff;backdrop-filter:blur(6px)" onclick="rmsToast('📊','Hesabat','Aylıq icmal hazırlanır...')">📊 Aylıq İcmal</button>
+        <button class="btn" style="background:#fff;color:var(--teal)" onclick="nav('residents',document.querySelector('[onclick*=residents]'))">+ Sakin əlavə et</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="g4 mb24">
+    <div class="kpi">
+      <div class="kpi-top"><div class="kpi-ico kpi-i-grn">₼</div><span class="kpi-trend kpi-up">▲ 8.2%</span></div>
+      <div class="kpi-val">₼284,750</div><div class="kpi-lbl">Aylıq yığım (oktyabr)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><div class="kpi-ico kpi-i-teal">◉</div><span class="kpi-trend kpi-up">▲ 1.4%</span></div>
+      <div class="kpi-val">94.7%</div><div class="kpi-lbl">Yığım dərəcəsi</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><div class="kpi-ico kpi-i-amb">⊡</div><span class="kpi-trend kpi-up">▲ 12</span></div>
+      <div class="kpi-val">86%</div><div class="kpi-lbl">Parkinq doluluğu</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><div class="kpi-ico kpi-i-rd">⚙</div><span class="kpi-trend kpi-down">▼ 3</span></div>
+      <div class="kpi-val">14</div><div class="kpi-lbl">Açıq texniki tələb</div>
+    </div>
+  </div>
+
+  <div class="g3 mb24" style="grid-template-columns:1.8fr 1fr">
+    <div class="card">
+      <div class="card-header"><div><div class="card-title">Aylıq Gəlir Dinamikası</div><div class="sm">Komunal · parkinq · obyekt rezervasiyaları</div></div>
+        <select class="inp" style="width:auto;padding:7px 30px 7px 12px"><option>Son 12 ay</option><option>Son 6 ay</option></select></div>
+      <div class="bars" id="revBars"></div>
+      <div class="flex jc g20 mt20">
+        <div class="flex ac g6"><span class="pk-sq" style="background:var(--teal)"></span><span class="sm">Komunal</span></div>
+        <div class="flex ac g6"><span class="pk-sq" style="background:var(--gold)"></span><span class="sm">Obyekt & Bilet</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Gəlir Strukturu</div></div>
+      <div class="flex jc mb16"><div class="donut" id="dashDonut" style="background:conic-gradient(var(--teal) 0% 58%,var(--gold) 58% 76%,var(--teal-300) 76% 90%,var(--amber) 90% 100%)">
+        <div class="donut-c"><div class="serif" style="font-size:22px;font-weight:600">₼284K</div><div class="xs">Cəmi</div></div></div></div>
+      <div class="flex col g10">
+        <div class="flex jb ac"><span class="flex ac g8 sm"><span class="pk-sq" style="background:var(--teal)"></span>Komunal</span><span class="fw6">58%</span></div>
+        <div class="flex jb ac"><span class="flex ac g8 sm"><span class="pk-sq" style="background:var(--gold)"></span>Parkinq</span><span class="fw6">18%</span></div>
+        <div class="flex jb ac"><span class="flex ac g8 sm"><span class="pk-sq" style="background:var(--teal-300)"></span>Obyekt</span><span class="fw6">14%</span></div>
+        <div class="flex jb ac"><span class="flex ac g8 sm"><span class="pk-sq" style="background:var(--amber)"></span>Biletlər</span><span class="fw6">10%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g3" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Diqqət tələb edən</div><button class="card-action" onclick="nav('maintenance',document.querySelector('[onclick*=maintenance]'))">Hamısı →</button></div>
+      <div class="lr"><div class="lr-ico kpi-i-rd">⚡</div><div class="f1"><div class="h4">Lift #3 — B Blok</div><div class="xs">Təcili baxım tələb olunur</div></div><span class="badge b-rd">Kritik</span></div>
+      <div class="lr"><div class="lr-ico kpi-i-amb">💧</div><div class="f1"><div class="h4">Su sızması — A2, 14</div><div class="xs">Santexnik təyin edilməyib</div></div><span class="badge b-amb">Orta</span></div>
+      <div class="lr"><div class="lr-ico kpi-i-bl">🔥</div><div class="f1"><div class="h4">İstilik — C Blok</div><div class="xs">Termostat kalibrlənir</div></div><span class="badge b-bl">İcrada</span></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Son Fəaliyyət</div></div>
+      <div class="tl">
+        <div class="tl-i"><div class="tl-dot"></div><div class="tl-t">10:42</div><div class="h4">Yeni sakin qeydiyyatı</div><div class="xs">Leyla Məmmədova · D Blok, 22</div></div>
+        <div class="tl-i"><div class="tl-dot" style="border-color:var(--green)"></div><div class="tl-t">09:15</div><div class="h4">Komunal ödəniş alındı</div><div class="xs">₼1,240 · 18 mənzil</div></div>
+        <div class="tl-i"><div class="tl-dot" style="border-color:var(--gold)"></div><div class="tl-t">08:30</div><div class="h4">Amfiteatr bileti satıldı</div><div class="xs">"Caz Gecəsi" · 34 bilet</div></div>
+        <div class="tl-i"><div class="tl-dot" style="border-color:var(--blue)"></div><div class="tl-t">07:50</div><div class="h4">QR ziyarətçi girişi</div><div class="xs">Ana qapı · 6 ziyarətçi</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Sistem Vəziyyəti</div><span class="badge b-grn"><span class="dot d-grn pulse"></span>Onlayn</span></div>
+      <div class="flex col g14 mt8">
+        <div><div class="flex jb mb8"><span class="h4">IoT Şəbəkəsi (1,284 cihaz)</span><span class="sm grn">99.8%</span></div><div class="prog"><div class="pf pf-grn" style="width:99.8%"></div></div></div>
+        <div><div class="flex jb mb8"><span class="h4">CCTV (148 kamera)</span><span class="sm grn">146 aktiv</span></div><div class="prog"><div class="pf pf-grn" style="width:98.6%"></div></div></div>
+        <div><div class="flex jb mb8"><span class="h4">Giriş nəzarəti</span><span class="sm grn">Tam işlək</span></div><div class="prog"><div class="pf pf-grn" style="width:100%"></div></div></div>
+        <div><div class="flex jb mb8"><span class="h4">Ödəniş şlüzü</span><span class="sm grn">Stabil</span></div><div class="prog"><div class="pf pf-grn" style="width:100%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ════ RESIDENTS ════ -->
+<section class="section" id="s-residents">
+  <div class="section-header">
+    <div><div class="section-title">Sakin İdarəetməsi</div><div class="section-desc">2,297 aktiv sakin · KYC doğrulama · ev tərkibi</div></div>
+    <button class="btn btn-primary" onclick="openModal('addResident')">+ Yeni Sakin</button>
+  </div>
+  <div class="g4 mb24">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-teal">◉</div></div><div class="kpi-val">2,297</div><div class="kpi-lbl">Aktiv sakin</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-grn">✓</div></div><div class="kpi-val">2,184</div><div class="kpi-lbl">KYC təsdiqlənmiş</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-amb">⏳</div></div><div class="kpi-val">31</div><div class="kpi-lbl">Gözləyən təsdiq</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-bl">🔑</div></div><div class="kpi-val">412</div><div class="kpi-lbl">Kirayəçi</div></div>
+  </div>
+  <div class="card">
+    <div class="flex jb ac mb16 fw g12">
+      <div class="flex g8 fw">
+        <button class="btn btn-ghost btn-sm">Hamısı</button>
+        <button class="btn btn-outline btn-sm">Sahiblər</button>
+        <button class="btn btn-outline btn-sm">Kirayəçilər</button>
+        <button class="btn btn-outline btn-sm">Gözləyən</button>
+      </div>
+      <div class="tb-search" style="display:flex;width:220px"><span style="color:var(--muted2)">⌕</span><input placeholder="Sakin axtar..."></div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Sakin</th><th>Mənzil</th><th>Status</th><th>KYC</th><th>Borc</th><th>Ailə</th><th></th></tr></thead>
+        <tbody id="resTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ════ APARTMENTS ════ -->
+<section class="section" id="s-apartments">
+  <div class="section-header">
+    <div><div class="section-title">Mənzil İdarəetməsi</div><div class="section-desc">2,340 vahid · 6 blok · sahiblik və kirayə qeydiyyatı</div></div>
+    <button class="btn btn-primary" onclick="rmsToast('⌂','Mənzil','Yeni mənzil qeydiyyat paneli açıldı')">+ Mənzil qeydiyyatı</button>
+  </div>
+  <div class="g4 mb24">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-teal">⌂</div></div><div class="kpi-val">2,340</div><div class="kpi-lbl">Ümumi vahid</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-grn">●</div></div><div class="kpi-val">2,118</div><div class="kpi-lbl">Məskunlaşmış</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-amb">○</div></div><div class="kpi-val">222</div><div class="kpi-lbl">Boş / satışda</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-bl">⬚</div></div><div class="kpi-val">90.5%</div><div class="kpi-lbl">Doluluq</div></div>
+  </div>
+  <div class="g3" id="blockCards"></div>
+</section>
+
+<!-- ════ STAFF ════ -->
+<section class="section" id="s-staff">
+  <div class="section-header">
+    <div><div class="section-title">Personal İdarəetməsi</div><div class="section-desc">Növbə planlaması · tapşırıqlar · performans qiymətləndirmə</div></div>
+    <button class="btn btn-primary" onclick="rmsToast('⛑','Personal','Yeni işçi əlavə paneli açıldı')">+ İşçi əlavə et</button>
+  </div>
+  <div class="g4 mb24">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-teal">⛑</div></div><div class="kpi-val">68</div><div class="kpi-lbl">Ümumi personal</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-grn">●</div></div><div class="kpi-val">42</div><div class="kpi-lbl">Növbədə</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-amb">⚙</div></div><div class="kpi-val">19</div><div class="kpi-lbl">Texniki briqada</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-bl">★</div></div><div class="kpi-val">4.7</div><div class="kpi-lbl">Orta reytinq</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Personal Siyahısı</div></div>
+      <div class="tw"><table><thead><tr><th>İşçi</th><th>Şöbə</th><th>Status</th><th>Reytinq</th></tr></thead><tbody id="staffTable"></tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Bu günkü Növbə Planı</div></div>
+      <div class="flex col g12">
+        <div class="flex jb ac" style="padding:13px;background:var(--teal-tint);border-radius:var(--r-md)"><div><div class="h4">Səhər növbəsi (06:00–14:00)</div><div class="xs">Təhlükəsizlik · texniki · təmizlik</div></div><span class="badge b-grn">24 nəfər</span></div>
+        <div class="flex jb ac" style="padding:13px;background:var(--teal-tint);border-radius:var(--r-md)"><div><div class="h4">Axşam növbəsi (14:00–22:00)</div><div class="xs">Təhlükəsizlik · resepşn · texniki</div></div><span class="badge b-bl">18 nəfər</span></div>
+        <div class="flex jb ac" style="padding:13px;background:var(--teal-tint);border-radius:var(--r-md)"><div><div class="h4">Gecə növbəsi (22:00–06:00)</div><div class="xs">Təhlükəsizlik · monitorinq</div></div><span class="badge b-pur">9 nəfər</span></div>
+        <div class="dvd"></div>
+        <button class="btn btn-outline wf" onclick="rmsToast('📅','Növbə','Növbə cədvəli redaktoru açıldı')">Növbə cədvəlini redaktə et</button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ════ UTILITIES ════ -->
+<section class="section" id="s-utilities">
+  <div class="section-header">
+    <div><div class="section-title">Komunal Ödənişlər</div><div class="section-desc">Su · elektrik · qaz · istilik · idarəetmə haqqı — izləmə və hesablaşma</div></div>
+    <div class="flex g8"><button class="btn btn-outline" onclick="rmsToast('📤','Faktura','Bütün fakturalar göndərildi')">📤 Faktura göndər</button>
+    <button class="btn btn-primary" onclick="rmsToast('🧾','Hesablama','Aylıq hesablama başladıldı')">Aylıq hesablama</button></div>
+  </div>
+  <div class="g4 mb24">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-grn">₼</div><span class="kpi-trend kpi-up">94.7%</span></div><div class="kpi-val">₼268,400</div><div class="kpi-lbl">Yığılmış (oktyabr)</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-rd">₼</div></div><div class="kpi-val">₼16,350</div><div class="kpi-lbl">Gözləyən borc</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-amb">⚠</div></div><div class="kpi-val">113</div><div class="kpi-lbl">Gecikən mənzil</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-bl">📄</div></div><div class="kpi-val">2,340</div><div class="kpi-lbl">Faktura buraxıldı</div></div>
+  </div>
+  <div class="g3 mb24" style="grid-template-columns:1fr 1fr 1fr 1fr">
+    <div class="card"><div class="flex jb ac mb12"><span class="h4">💧 Su</span><span class="badge b-grn">96%</span></div><div class="serif" style="font-size:22px;font-weight:600">₼42,300</div><div class="prog mt10"><div class="pf" style="width:96%"></div></div></div>
+    <div class="card"><div class="flex jb ac mb12"><span class="h4">⚡ Elektrik</span><span class="badge b-grn">95%</span></div><div class="serif" style="font-size:22px;font-weight:600">₼88,100</div><div class="prog mt10"><div class="pf" style="width:95%"></div></div></div>
+    <div class="card"><div class="flex jb ac mb12"><span class="h4">🔥 İstilik / Qaz</span><span class="badge b-amb">91%</span></div><div class="serif" style="font-size:22px;font-weight:600">₼74,600</div><div class="prog mt10"><div class="pf pf-amb" style="width:91%"></div></div></div>
+    <div class="card"><div class="flex jb ac mb12"><span class="h4">🏢 İdarəetmə</span><span class="badge b-grn">97%</span></div><div class="serif" style="font-size:22px;font-weight:600">₼63,400</div><div class="prog mt10"><div class="pf pf-grn" style="width:97%"></div></div></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">Mənzil üzrə Komunal Vəziyyət</div><button class="card-action" onclick="rmsToast('⬇','Export','Excel hesabatı yüklənir')">⬇ Excel</button></div>
+    <div class="tw"><table><thead><tr><th>Mənzil</th><th>Sahib</th><th>Dövr</th><th>Məbləğ</th><th>Status</th><th></th></tr></thead><tbody id="utilTable"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ════ PARKING ════ -->
+<section class="section" id="s-parking">
+  <div class="section-header">
+    <div><div class="section-title">Smart Parkinq İdarəetməsi</div><div class="section-desc">Real-time IoT sensorlar · ANPR kameralar · rezervasiya və ödəniş</div></div>
+    <button class="btn btn-primary" onclick="randomizeParking()">⟳ Sensorları yenilə</button>
+  </div>
+  <div class="g4 mb24">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-teal">⊡</div></div><div class="kpi-val">1,420</div><div class="kpi-lbl">Ümumi yer</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-amb">●</div></div><div class="kpi-val">1,221</div><div class="kpi-lbl">Tutulmuş (86%)</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-bl">⚡</div></div><div class="kpi-val">48</div><div class="kpi-lbl">EV şarj yeri</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-grn">₼</div><span class="kpi-trend kpi-up">▲ 6%</span></div><div class="kpi-val">₼51,200</div><div class="kpi-lbl">Parkinq gəliri</div></div>
+  </div>
+  <div class="g2" style="grid-template-columns:1.6fr 1fr">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Zirzəmi B1 — Real-time xəritə</div><span class="badge b-grn"><span class="dot d-grn pulse"></span>Canlı sensor</span></div>
+      <div class="pk-legend">
+        <div class="pk-leg"><span class="pk-sq pk-free"></span>Boş</div>
+        <div class="pk-leg"><span class="pk-sq pk-taken"></span>Tutulmuş</div>
+        <div class="pk-leg"><span class="pk-sq pk-ev"></span>EV şarj</div>
+        <div class="pk-leg"><span class="pk-sq pk-res"></span>Rezerv</div>
+      </div>
+      <div class="pk-grid" id="pkGrid"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Parkinq Ödəniş İzləmə</div></div>
+      <div class="lr"><div class="lr-ico kpi-i-grn">✓</div><div class="f1"><div class="h4">P-114 · Aysel Q.</div><div class="xs">Aylıq abunə · ₼60</div></div><span class="badge b-grn">Ödənildi</span></div>
+      <div class="lr"><div class="lr-ico kpi-i-amb">⏳</div><div class="f1"><div class="h4">P-208 · Elçin M.</div><div class="xs">Aylıq abunə · ₼60</div></div><span class="badge b-amb">Gözləyir</span></div>
+      <div class="lr"><div class="lr-ico kpi-i-bl">⚡</div><div class="f1"><div class="h4">EV-12 · Nigar H.</div><div class="xs">Şarj + park · ₼42</div></div><span class="badge b-grn">Ödənildi</span></div>
+      <div class="lr"><div class="lr-ico kpi-i-rd">✕</div><div class="f1"><div class="h4">P-301 · Rauf S.</div><div class="xs">2 ay gecikmə · ₼120</div></div><span class="badge b-rd">Borclu</span></div>
+      <div class="dvd"></div>
+      <div class="flex jb ac"><span class="sm">ANPR avtomatik tanınma</span><div class="tog on" onclick="this.classList.toggle('on')"><div class="tog-th"></div></div></div>
+      <div class="flex jb ac mt12"><span class="sm">Boş yerdə avto-bildiriş</span><div class="tog on" onclick="this.classList.toggle('on')"><div class="tog-th"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ MAINTENANCE ════ -->
+<section class="section" id="s-maintenance">
+  <div class="section-header">
+    <div><div class="section-title">Texniki Xidmət & İş Əmrləri</div><div class="section-desc">Sakin tələbləri · personala yönləndirmə · profilaktik baxım</div></div>
+    <button class="btn btn-primary" onclick="rmsToast('⚙','İş əmri','Yeni iş əmri yaradıldı')">+ İş əmri yarat</button>
+  </div>
+  <div class="g4 mb24">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-rd">⚠</div></div><div class="kpi-val">14</div><div class="kpi-lbl">Açıq tələb</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-amb">⚙</div></div><div class="kpi-val">23</div><div class="kpi-lbl">İcrada</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-grn">✓</div></div><div class="kpi-val">187</div><div class="kpi-lbl">Bu ay tamamlanan</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-bl">⏱</div></div><div class="kpi-val">4.2s</div><div class="kpi-lbl">Orta cavab vaxtı</div></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">Gələn Sakin Tələbləri — Yönləndirmə</div></div>
+    <div class="tw"><table><thead><tr><th>№</th><th>Tələb</th><th>Sakin / yer</th><th>Kateqoriya</th><th>Prioritet</th><th>Təyin edilmiş</th><th>Əməliyyat</th></tr></thead><tbody id="maintTable"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ════ VISITORS ════ -->
+<section class="section" id="s-visitors">
+  <div class="section-header">
+    <div><div class="section-title">Ziyarətçi & QR Keçid İdarəetməsi</div><div class="section-desc">Ön qeydiyyat · QR kod · rəqəmsal check-in · giriş jurnalı</div></div>
+    <button class="btn btn-primary" onclick="rmsToast('◈','Ziyarətçi','Manual ziyarətçi qeydiyyatı açıldı')">+ Manual qeydiyyat</button>
+  </div>
+  <div class="g4 mb24">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-teal">◈</div></div><div class="kpi-val">142</div><div class="kpi-lbl">Bu gün ziyarətçi</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-grn">✓</div></div><div class="kpi-val">98</div><div class="kpi-lbl">QR ilə daxil olan</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-amb">⏳</div></div><div class="kpi-val">17</div><div class="kpi-lbl">Gözləyən giriş</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-bl">🚗</div></div><div class="kpi-val">31</div><div class="kpi-lbl">Avtomobil ANPR</div></div>
+  </div>
+  <div class="g2" style="grid-template-columns:1.5fr 1fr">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Canlı Giriş Jurnalı</div><span class="badge b-grn"><span class="dot d-grn pulse"></span>Real-time</span></div>
+      <div class="tw"><table><thead><tr><th>Vaxt</th><th>Ziyarətçi</th><th>Ev sahibi</th><th>Qapı</th><th>Status</th></tr></thead><tbody id="visTable"></tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">QR Kod Nümunəsi</div></div>
+      <div class="flex jc mb16"><div id="qrBox" style="width:160px;height:160px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;place-items:center"></div></div>
+      <div class="tc"><div class="h4">Ziyarətçi: Murad Əliyev</div><div class="xs">Ev sahibi: B Blok, 14 · etibarlıdır 18:00-dək</div></div>
+      <div class="divsoft"></div>
+      <div class="flex jb ac"><span class="sm">Avtomatik QR yaradılması</span><div class="tog on" onclick="this.classList.toggle('on')"><div class="tog-th"></div></div></div>
+      <div class="flex jb ac mt12"><span class="sm">Birdəfəlik keçid limiti</span><div class="tog on" onclick="this.classList.toggle('on')"><div class="tog-th"></div></div></div>
+    </div>
+  </div>
+</section>
+<!-- ════ SPORTS ════ -->
+<section class="section" id="s-sports">
+  <div class="section-header">
+    <div><div class="section-title">İdman & Rezervasiya İdarəetməsi</div><div class="section-desc">Futbol · tennis · basketbol · voleybol — meydança və qrafik nəzarəti</div></div>
+    <button class="btn btn-primary" onclick="rmsToast('⚽','Meydança','Yeni meydança/slot əlavə edildi')">+ Slot əlavə et</button>
+  </div>
+  <div class="g4 mb24">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-teal">⚽</div></div><div class="kpi-val">8</div><div class="kpi-lbl">İdman obyekti</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-grn">📅</div></div><div class="kpi-val">214</div><div class="kpi-lbl">Bu həftə rezervasiya</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-amb">⏱</div></div><div class="kpi-val">72%</div><div class="kpi-lbl">Doluluq dərəcəsi</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-gld">₼</div></div><div class="kpi-val">₼12,840</div><div class="kpi-lbl">Rezervasiya gəliri</div></div>
+  </div>
+  <div class="g4 mb24" id="sportCards"></div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">Bu günkü Rezervasiyalar</div></div>
+    <div class="tw"><table><thead><tr><th>Vaxt</th><th>Obyekt</th><th>Sakin</th><th>Müddət</th><th>Ödəniş</th><th>Status</th></tr></thead><tbody id="sportTable"></tbody></table></div>
+  </div>
+</section>
+
+<!-- ════ AMPHITHEATER ════ -->
+<section class="section" id="s-amphi">
+  <div class="section-header">
+    <div><div class="section-title">Amfiteatr & Bilet İdarəetməsi</div><div class="section-desc">Tədbir yarat · oturacaq planı · günlük/həftəlik bilet satışı</div></div>
+    <button class="btn btn-primary" onclick="openModal('createEvent')">+ Tədbir yarat</button>
+  </div>
+  <div class="g4 mb24">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-pur">◭</div></div><div class="kpi-val">6</div><div class="kpi-lbl">Aktiv tədbir</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-grn">🎫</div></div><div class="kpi-val">1,284</div><div class="kpi-lbl">Satılan bilet</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-teal">⬚</div></div><div class="kpi-val">480</div><div class="kpi-lbl">Oturacaq tutumu</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-gld">₼</div></div><div class="kpi-val">₼28,400</div><div class="kpi-lbl">Bilet gəliri</div></div>
+  </div>
+  <div class="g2" style="grid-template-columns:1.4fr 1fr">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Aktiv Tədbirlər</div></div>
+      <div class="flex col g12" id="eventList"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Oturacaq Planı — "Caz Gecəsi"</div></div>
+      <div class="seat-stage">SƏHNƏ</div>
+      <div id="seatMapAdmin"></div>
+      <div class="flex jc g16 mt16">
+        <div class="pk-leg"><span class="pk-sq seat-free"></span>Boş</div>
+        <div class="pk-leg"><span class="pk-sq seat-sold"></span>Satılıb</div>
+        <div class="pk-leg"><span class="pk-sq seat-vip"></span>VIP</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ POOL & SPA ════ -->
+<section class="section" id="s-pool">
+  <div class="section-header">
+    <div><div class="section-title">Hovuz & SPA İdarəetməsi</div><div class="section-desc">Daxili hovuz · açıq hovuz · SPA — rezervasiya və tutum nəzarəti</div></div>
+    <button class="btn btn-primary" onclick="rmsToast('≈','Hovuz','Yeni slot konfiqurasiyası açıldı')">+ Slot tənzimləmə</button>
+  </div>
+  <div class="g3 mb24">
+    <div class="card hover">
+      <div class="flex jb ac mb16"><div class="kpi-ico kpi-i-bl" style="font-size:24px">≈</div><span class="badge b-grn">Açıq</span></div>
+      <div class="h3 mb4">Daxili Hovuz (25m)</div><div class="sm mb16">Hazırda 14 / 40 nəfər</div>
+      <div class="prog"><div class="pf pf-grn" style="width:35%"></div></div>
+      <div class="flex jb mt12 sm"><span>Su: 27°C</span><span>Növbə: 06:00–23:00</span></div>
+    </div>
+    <div class="card hover">
+      <div class="flex jb ac mb16"><div class="kpi-ico kpi-i-teal" style="font-size:24px">☀</div><span class="badge b-amb">Mövsümi</span></div>
+      <div class="h3 mb4">Açıq Hovuz</div><div class="sm mb16">Hazırda 8 / 60 nəfər</div>
+      <div class="prog"><div class="pf" style="width:13%"></div></div>
+      <div class="flex jb mt12 sm"><span>Su: 24°C</span><span>Növbə: 08:00–20:00</span></div>
+    </div>
+    <div class="card hover">
+      <div class="flex jb ac mb16"><div class="kpi-ico kpi-i-pur" style="font-size:24px">✦</div><span class="badge b-grn">Açıq</span></div>
+      <div class="h3 mb4">SPA & Sauna</div><div class="sm mb16">Hazırda 6 / 15 nəfər</div>
+      <div class="prog"><div class="pf" style="width:40%;background:linear-gradient(90deg,#9a85d4,var(--purple))"></div></div>
+      <div class="flex jb mt12 sm"><span>3 kabin aktiv</span><span>Növbə: 09:00–22:00</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">Bugünkü Hovuz & SPA Rezervasiyaları</div></div>
+    <div class="tw"><table><thead><tr><th>Vaxt</th><th>Obyekt</th><th>Sakin</th><th>Nəfər</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">09:00</td><td>Daxili Hovuz</td><td class="tp">Aysel Quliyeva</td><td>2</td><td><span class="badge b-grn">Təsdiq</span></td></tr>
+      <tr><td class="mono">11:30</td><td>SPA — Kabin 2</td><td class="tp">Rəşad Həsənov</td><td>1</td><td><span class="badge b-grn">Təsdiq</span></td></tr>
+      <tr><td class="mono">14:00</td><td>Açıq Hovuz</td><td class="tp">Məmmədov ailəsi</td><td>4</td><td><span class="badge b-amb">Gözləyir</span></td></tr>
+      <tr><td class="mono">18:00</td><td>Daxili Hovuz</td><td class="tp">Nigar Hüseynova</td><td>1</td><td><span class="badge b-grn">Təsdiq</span></td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<!-- ════ COMMUNITY ════ -->
+<section class="section" id="s-community">
+  <div class="section-header">
+    <div><div class="section-title">İcma & Tədbirlər</div><div class="section-desc">İcma elanları · tədbirlər · sorğular · rəylər</div></div>
+    <button class="btn btn-primary" onclick="rmsToast('◎','Tədbir','Yeni icma tədbiri yaradıldı')">+ Tədbir / Elan</button>
+  </div>
+  <div class="g2" style="grid-template-columns:1.4fr 1fr">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Yaxınlaşan İcma Tədbirləri</div></div>
+      <div class="flex col g12">
+        <div class="flex g14 ac" style="padding:14px;background:var(--teal-tint);border-radius:var(--r-md)"><div class="kpi-ico kpi-i-gld">🎷</div><div class="f1"><div class="h4">Caz Gecəsi — Amfiteatr</div><div class="xs">28 Oktyabr · 20:00 · 480 yer</div></div><span class="badge b-grn">Aktiv</span></div>
+        <div class="flex g14 ac" style="padding:14px;background:var(--teal-tint);border-radius:var(--r-md)"><div class="kpi-ico kpi-i-grn">🌿</div><div class="f1"><div class="h4">Bağçılıq Workshopu</div><div class="xs">2 Noyabr · 11:00 · Mərkəzi park</div></div><span class="badge b-bl">Qeydiyyat</span></div>
+        <div class="flex g14 ac" style="padding:14px;background:var(--teal-tint);border-radius:var(--r-md)"><div class="kpi-ico kpi-i-amb">🏃</div><div class="f1"><div class="h4">Səhər Yoqa Seansları</div><div class="xs">Hər şənbə · 08:00 · Açıq teras</div></div><span class="badge b-grn">Davamlı</span></div>
+        <div class="flex g14 ac" style="padding:14px;background:var(--teal-tint);border-radius:var(--r-md)"><div class="kpi-ico kpi-i-pur">🎬</div><div class="f1"><div class="h4">Açıq Hava Kino</div><div class="xs">10 Noyabr · 19:30 · Amfiteatr</div></div><span class="badge b-amb">Planlanır</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">İcma Sorğusu</div></div>
+      <div class="h4 mb12">"Yeni uşaq oyun meydançası harada olmalıdır?"</div>
+      <div class="flex col g12">
+        <div><div class="flex jb mb4 sm"><span>A Blok yanı</span><span class="fw6">42%</span></div><div class="prog"><div class="pf" style="width:42%"></div></div></div>
+        <div><div class="flex jb mb4 sm"><span>Mərkəzi park</span><span class="fw6">35%</span></div><div class="prog"><div class="pf" style="width:35%"></div></div></div>
+        <div><div class="flex jb mb4 sm"><span>D Blok yanı</span><span class="fw6">23%</span></div><div class="prog"><div class="pf" style="width:23%"></div></div></div>
+      </div>
+      <div class="divsoft"></div>
+      <div class="flex jb ac"><span class="sm">684 səs · sorğu aktiv</span><span class="badge b-grn">Canlı</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ EDUCATION ════ -->
+<section class="section" id="s-edu">
+  <div class="section-header">
+    <div><div class="section-title">Məktəb & Bağça İdarəetməsi</div><div class="section-desc">Uşaqların qeydiyyatı · servis avtobusu · davamiyyət</div></div>
+    <button class="btn btn-primary" onclick="rmsToast('🎓','Təhsil','Yeni qeydiyyat paneli açıldı')">+ Qeydiyyat</button>
+  </div>
+  <div class="g4 mb24">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-teal">🎓</div></div><div class="kpi-val">386</div><div class="kpi-lbl">Qeydiyyatlı uşaq</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-amb">🧸</div></div><div class="kpi-val">142</div><div class="kpi-lbl">Bağça</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-grn">📚</div></div><div class="kpi-val">244</div><div class="kpi-lbl">Məktəb</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-bl">🚌</div></div><div class="kpi-val">6</div><div class="kpi-lbl">Servis avtobusu</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Bağça Qrupları</div></div>
+      <div class="lr"><div class="lr-ico kpi-i-teal">🧸</div><div class="f1"><div class="h4">Günəş qrupu (3-4 yaş)</div><div class="xs">28 uşaq · 3 tərbiyəçi</div></div><span class="badge b-grn">Tam</span></div>
+      <div class="lr"><div class="lr-ico kpi-i-amb">🌈</div><div class="f1"><div class="h4">Ulduz qrupu (4-5 yaş)</div><div class="xs">24 uşaq · 3 tərbiyəçi</div></div><span class="badge b-amb">2 yer var</span></div>
+      <div class="lr"><div class="lr-ico kpi-i-pur">🎨</div><div class="f1"><div class="h4">Sənət qrupu (5-6 yaş)</div><div class="xs">22 uşaq · 2 tərbiyəçi</div></div><span class="badge b-grn">Tam</span></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Servis Avtobusu — Canlı</div><span class="badge b-grn"><span class="dot d-grn pulse"></span>GPS</span></div>
+      <div class="lr"><div class="lr-ico kpi-i-bl">🚌</div><div class="f1"><div class="h4">Marşrut A — Səhər</div><div class="xs">18 uşaq · növbəti dayanacaq: B Blok</div></div><span class="badge b-bl">Yolda</span></div>
+      <div class="lr"><div class="lr-ico kpi-i-grn">🚌</div><div class="f1"><div class="h4">Marşrut B — Səhər</div><div class="xs">22 uşaq · məktəbə çatdı</div></div><span class="badge b-grn">Tamamlandı</span></div>
+      <div class="lr"><div class="lr-ico kpi-i-amb">🚌</div><div class="f1"><div class="h4">Marşrut C — Səhər</div><div class="xs">14 uşaq · hərəkətdə</div></div><span class="badge b-amb">Yolda</span></div>
+    </div>
+  </div>
+</section>
+<!-- ════ SECURITY & CCTV ════ -->
+<section class="section" id="s-security">
+  <div class="section-header">
+    <div><div class="section-title">Təhlükəsizlik & CCTV İdarəetməsi</div><div class="section-desc">Biometrika · 148 kamera · bariyer nəzarəti · hadisə jurnalı</div></div>
+    <span class="badge b-grn" style="padding:8px 14px"><span class="dot d-grn pulse"></span>Bütün sistemlər işlək</span>
+  </div>
+  <div class="g4 mb24">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-teal">📹</div></div><div class="kpi-val">148</div><div class="kpi-lbl">Aktiv kamera</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-grn">🔓</div></div><div class="kpi-val">38</div><div class="kpi-lbl">Giriş nöqtəsi</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-amb">⚠</div></div><div class="kpi-val">2</div><div class="kpi-lbl">Aktiv həyəcan</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-bl">👤</div></div><div class="kpi-val">2,184</div><div class="kpi-lbl">Biometrik profil</div></div>
+  </div>
+  <div class="card mb24">
+    <div class="card-header"><div class="card-title">Canlı Kamera Şəbəkəsi — Bütün Bloklar (SuperAdmin)</div>
+      <select class="inp" style="width:auto;padding:7px 30px 7px 12px"><option>Hamısı</option><option>A Blok</option><option>B Blok</option><option>Lobbi & giriş</option></select></div>
+    <div class="g4" id="camGrid"></div>
+  </div>
+  <div class="g2" style="grid-template-columns:1.4fr 1fr">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Hadisə Jurnalı</div></div>
+      <div class="tw"><table><thead><tr><th>Vaxt</th><th>Hadisə</th><th>Yer</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">11:24</td><td class="tp">İcazəsiz giriş cəhdi</td><td>B Blok arxa qapı</td><td><span class="badge b-rd">Yoxlanılır</span></td></tr>
+        <tr><td class="mono">10:08</td><td class="tp">Bariyer açıldı (ANPR)</td><td>Ana giriş</td><td><span class="badge b-grn">Normal</span></td></tr>
+        <tr><td class="mono">09:41</td><td class="tp">Yanğın sensoru testi</td><td>C Blok zirzəmi</td><td><span class="badge b-bl">Test</span></td></tr>
+        <tr><td class="mono">08:15</td><td class="tp">Biometrik giriş</td><td>İdman zalı</td><td><span class="badge b-grn">Normal</span></td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Bariyer & Qapı Nəzarəti</div></div>
+      <div class="flex jb ac" style="padding:12px;background:var(--teal-tint);border-radius:var(--r-md);margin-bottom:10px"><div class="flex ac g10"><span class="dot d-grn"></span><span class="h4">Ana giriş bariyeri</span></div><button class="btn btn-ghost btn-xs" onclick="rmsToast('🔓','Bariyer','Ana giriş açıldı')">Aç</button></div>
+      <div class="flex jb ac" style="padding:12px;background:var(--teal-tint);border-radius:var(--r-md);margin-bottom:10px"><div class="flex ac g10"><span class="dot d-grn"></span><span class="h4">Parkinq bariyeri B1</span></div><button class="btn btn-ghost btn-xs" onclick="rmsToast('🔓','Bariyer','Parkinq açıldı')">Aç</button></div>
+      <div class="flex jb ac" style="padding:12px;background:var(--red-bg);border-radius:var(--r-md);margin-bottom:10px"><div class="flex ac g10"><span class="dot d-rd"></span><span class="h4">B Blok arxa qapı</span></div><button class="btn btn-outline btn-xs">Kilitli</button></div>
+      <div class="flex jb ac" style="padding:12px;background:var(--teal-tint);border-radius:var(--r-md)"><div class="flex ac g10"><span class="dot d-grn"></span><span class="h4">Servis girişi</span></div><button class="btn btn-ghost btn-xs" onclick="rmsToast('🔓','Bariyer','Servis girişi açıldı')">Aç</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ IOT ════ -->
+<section class="section" id="s-iot">
+  <div class="section-header">
+    <div><div class="section-title">IoT & Smart Cihaz Paneli</div><div class="section-desc">Real-time telemetriya · MQTT broker · enerji monitorinqi</div></div>
+    <span class="badge b-grn" style="padding:8px 14px"><span class="dot d-grn pulse"></span>1,284 cihaz onlayn</span>
+  </div>
+  <div class="g4 mb24">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-teal">⌘</div></div><div class="kpi-val">1,284</div><div class="kpi-lbl">Qoşulu cihaz</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-amb">⚡</div></div><div class="kpi-val">428 kWh</div><div class="kpi-lbl">Cari sərfiyyat</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-grn">🌡</div></div><div class="kpi-val">22.4°C</div><div class="kpi-lbl">Orta temperatur</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-bl">💧</div></div><div class="kpi-val">18.2 m³</div><div class="kpi-lbl">Su axını / saat</div></div>
+  </div>
+  <div class="g2" style="grid-template-columns:1.5fr 1fr">
+    <div class="card">
+      <div class="card-header"><div class="card-title">24 saatlıq Enerji İstehlakı</div></div>
+      <div class="bars" id="iotBars"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Cihaz Kateqoriyaları</div></div>
+      <div class="lr"><div class="lr-ico kpi-i-amb">💡</div><div class="f1"><div class="h4">Smart işıqlandırma</div><div class="xs">486 cihaz</div></div><span class="badge b-grn">98%</span></div>
+      <div class="lr"><div class="lr-ico kpi-i-bl">❄</div><div class="f1"><div class="h4">İqlim / kondisioner</div><div class="xs">342 cihaz</div></div><span class="badge b-grn">99%</span></div>
+      <div class="lr"><div class="lr-ico kpi-i-teal">💧</div><div class="f1"><div class="h4">Su sayğacları</div><div class="xs">240 cihaz</div></div><span class="badge b-grn">100%</span></div>
+      <div class="lr"><div class="lr-ico kpi-i-pur">🔌</div><div class="f1"><div class="h4">Smart rozetkalar</div><div class="xs">216 cihaz</div></div><span class="badge b-amb">96%</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FINANCE ════ -->
+<section class="section" id="s-finance">
+  <div class="section-header">
+    <div><div class="section-title">Maliyyə Hesabatı</div><div class="section-desc">Gəlir · xərc · mənfəət · debitor borclar — tam maliyyə icmalı</div></div>
+    <div class="flex g8"><button class="btn btn-outline" onclick="rmsToast('⬇','Excel','Excel hesabatı yüklənir')">⬇ Excel</button>
+    <button class="btn btn-primary" onclick="rmsToast('📄','PDF','Maliyyə hesabatı hazırlanır')">⬇ PDF Hesabat</button></div>
+  </div>
+  <div class="g4 mb24">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-grn">₼</div><span class="kpi-trend kpi-up">▲ 8.2%</span></div><div class="kpi-val">₼284,750</div><div class="kpi-lbl">Ümumi gəlir</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-rd">₼</div><span class="kpi-trend kpi-down">▼ 2.1%</span></div><div class="kpi-val">₼178,200</div><div class="kpi-lbl">Əməliyyat xərci</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-teal">₼</div><span class="kpi-trend kpi-up">▲ 14%</span></div><div class="kpi-val">₼106,550</div><div class="kpi-lbl">Xalis mənfəət</div></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-ico kpi-i-amb">₼</div></div><div class="kpi-val">₼16,350</div><div class="kpi-lbl">Debitor borc</div></div>
+  </div>
+  <div class="g2" style="grid-template-columns:1.6fr 1fr">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Gəlir vs Xərc — 6 ay</div></div>
+      <div class="bars" id="finBars"></div>
+      <div class="flex jc g20 mt20"><div class="flex ac g6"><span class="pk-sq" style="background:var(--teal)"></span><span class="sm">Gəlir</span></div><div class="flex ac g6"><span class="pk-sq" style="background:var(--gold)"></span><span class="sm">Xərc</span></div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Xərc Bölgüsü</div></div>
+      <div class="flex col g12">
+        <div><div class="flex jb mb4 sm"><span>Personal maaşı</span><span class="fw6">₼72,400</span></div><div class="prog"><div class="pf" style="width:68%"></div></div></div>
+        <div><div class="flex jb mb4 sm"><span>Texniki xidmət</span><span class="fw6">₼38,200</span></div><div class="prog"><div class="pf" style="width:42%"></div></div></div>
+        <div><div class="flex jb mb4 sm"><span>Komunal (ümumi)</span><span class="fw6">₼31,800</span></div><div class="prog"><div class="pf" style="width:36%"></div></div></div>
+        <div><div class="flex jb mb4 sm"><span>Təhlükəsizlik</span><span class="fw6">₼22,600</span></div><div class="prog"><div class="pf" style="width:24%"></div></div></div>
+        <div><div class="flex jb mb4 sm"><span>Digər</span><span class="fw6">₼13,200</span></div><div class="prog"><div class="pf" style="width:14%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ AI ════ -->
+<section class="section" id="s-ai">
+  <div class="section-header">
+    <div><div class="section-title">AI Mərkəzi</div><div class="section-desc">Proqnozlaşdırma · anomaliya aşkarlanması · ağıllı tövsiyələr</div></div>
+    <span class="badge b-pur" style="padding:8px 14px">✦ Mayak Intelligence</span>
+  </div>
+  <div class="g3 mb24">
+    <div class="card hover" style="border-color:var(--teal-200);background:linear-gradient(135deg,var(--teal-tint),#fff)">
+      <div class="flex g10 ac mb12"><div class="kpi-ico kpi-i-pur">⚡</div><div class="h3">Enerji Proqnozu</div></div>
+      <div class="sm" style="line-height:1.6">Növbəti ay enerji sərfiyyatının <b class="tealc">14% artacağı</b> proqnozlaşdırılır. Pik saatlarda yükün bölüşdürülməsi ₼3,200 qənaət edə bilər.</div>
+    </div>
+    <div class="card hover" style="border-color:var(--teal-200);background:linear-gradient(135deg,var(--teal-tint),#fff)">
+      <div class="flex g10 ac mb12"><div class="kpi-ico kpi-i-amb">⚙</div><div class="h3">Profilaktik Baxım</div></div>
+      <div class="sm" style="line-height:1.6">Lift #3 və B Blok nasoslarında <b class="amb">anomaliya aşkarlandı</b>. 2 həftə ərzində baxım tövsiyə olunur — sıradan çıxma riski yüksək.</div>
+    </div>
+    <div class="card hover" style="border-color:var(--teal-200);background:linear-gradient(135deg,var(--teal-tint),#fff)">
+      <div class="flex g10 ac mb12"><div class="kpi-ico kpi-i-grn">₼</div><div class="h3">Yığım Optimallaşdırma</div></div>
+      <div class="sm" style="line-height:1.6">113 gecikən mənzilin <b class="grn">78%-i</b> avtomatik xatırlatma ilə 5 gün ərzində ödəyə bilər. Kampaniya təklif olunur.</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">AI Köməkçi — İdarəetmə Sorğusu</div></div>
+    <div style="max-height:280px;overflow-y:auto;padding-right:6px">
+      <div class="ai-msg"><div class="ai-av">✦</div><div class="ai-bubble">Salam Aydın. Bu ay üzrə hesabat soruşa, anomaliyaları yoxlaya və ya tövsiyələr ala bilərsiniz. Necə kömək edim?</div></div>
+      <div class="ai-msg"><div class="ai-bubble user">Bu ay ən çox borcu olan bloku göstər</div></div>
+      <div class="ai-msg"><div class="ai-av">✦</div><div class="ai-bubble"><b>C Blok</b> ən yüksək debitor borca malikdir — ₼6,840 (41 mənzil). Əsas səbəb istilik fakturalarıdır. Avtomatik xatırlatma kampaniyası başlatmağı tövsiyə edirəm.</div></div>
+    </div>
+    <div class="flex g8 fw mt16 mb14">
+      <button class="ai-chip" onclick="rmsToast('✦','AI','Hesabat hazırlanır...')">Aylıq icmal yarat</button>
+      <button class="ai-chip" onclick="rmsToast('✦','AI','Anomaliyalar yoxlanılır...')">Anomaliyaları yoxla</button>
+      <button class="ai-chip" onclick="rmsToast('✦','AI','Proqnoz hesablanır...')">Gəlir proqnozu</button>
+    </div>
+    <div class="flex g8"><input class="inp" placeholder="AI-dan soruş..."><button class="btn btn-primary" onclick="rmsToast('✦','AI','Sorğu emal edilir...')">Göndər</button></div>
+  </div>
+</section>
+
+<!-- ════ REPORTS ════ -->
+<section class="section" id="s-reports">
+  <div class="section-header">
+    <div><div class="section-title">Hesabatlar</div><div class="section-desc">Hər şeyin hesabatı — gəlir, sakin, parkinq, texniki, obyekt, təhlükəsizlik</div></div>
+    <button class="btn btn-primary" onclick="rmsToast('📄','Hesabat','Tam hesabat paketi hazırlanır')">⬇ Tam paket (PDF)</button>
+  </div>
+  <div class="ga mb24">
+    <div class="card hover" onclick="rmsToast('₼','Hesabat','Maliyyə hesabatı yüklənir')" style="cursor:pointer"><div class="kpi-ico kpi-i-grn mb12">₼</div><div class="h3 mb4">Maliyyə Hesabatı</div><div class="xs">Gəlir · xərc · mənfəət</div></div>
+    <div class="card hover" onclick="rmsToast('◉','Hesabat','Sakin hesabatı yüklənir')" style="cursor:pointer"><div class="kpi-ico kpi-i-teal mb12">◉</div><div class="h3 mb4">Sakin Hesabatı</div><div class="xs">Qeydiyyat · KYC · borc</div></div>
+    <div class="card hover" onclick="rmsToast('⊡','Hesabat','Parkinq hesabatı yüklənir')" style="cursor:pointer"><div class="kpi-ico kpi-i-bl mb12">⊡</div><div class="h3 mb4">Parkinq Hesabatı</div><div class="xs">Doluluq · gəlir · borc</div></div>
+    <div class="card hover" onclick="rmsToast('⚙','Hesabat','Texniki hesabat yüklənir')" style="cursor:pointer"><div class="kpi-ico kpi-i-amb mb12">⚙</div><div class="h3 mb4">Texniki Xidmət</div><div class="xs">İş əmrləri · cavab vaxtı</div></div>
+    <div class="card hover" onclick="rmsToast('⚽','Hesabat','Obyekt hesabatı yüklənir')" style="cursor:pointer"><div class="kpi-ico kpi-i-pur mb12">⚽</div><div class="h3 mb4">Obyekt & Rezervasiya</div><div class="xs">İdman · hovuz · amfiteatr</div></div>
+    <div class="card hover" onclick="rmsToast('🛡','Hesabat','Təhlükəsizlik hesabatı yüklənir')" style="cursor:pointer"><div class="kpi-ico kpi-i-rd mb12">🛡</div><div class="h3 mb4">Təhlükəsizlik</div><div class="xs">Hadisə · giriş jurnalı</div></div>
+    <div class="card hover" onclick="rmsToast('⚡','Hesabat','Enerji hesabatı yüklənir')" style="cursor:pointer"><div class="kpi-ico kpi-i-gld mb12">⚡</div><div class="h3 mb4">IoT & Enerji</div><div class="xs">Sərfiyyat · cihazlar</div></div>
+    <div class="card hover" onclick="rmsToast('⛑','Hesabat','Personal hesabatı yüklənir')" style="cursor:pointer"><div class="kpi-ico kpi-i-teal mb12">⛑</div><div class="h3 mb4">Personal Performans</div><div class="xs">Növbə · reytinq · tapşırıq</div></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">Açar Performans Göstəriciləri (KPI)</div></div>
+    <div class="g4">
+      <div class="tc" style="padding:18px"><div class="serif tealc" style="font-size:30px;font-weight:600">94.7%</div><div class="xs mt4">Yığım dərəcəsi</div></div>
+      <div class="tc" style="padding:18px"><div class="serif tealc" style="font-size:30px;font-weight:600">90.5%</div><div class="xs mt4">Mənzil doluluğu</div></div>
+      <div class="tc" style="padding:18px"><div class="serif tealc" style="font-size:30px;font-weight:600">4.2s</div><div class="xs mt4">Texniki cavab vaxtı</div></div>
+      <div class="tc" style="padding:18px"><div class="serif tealc" style="font-size:30px;font-weight:600">4.7★</div><div class="xs mt4">Sakin məmnuniyyəti</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SETTINGS ════ -->
+<section class="section" id="s-settings">
+  <div class="section-header">
+    <div><div class="section-title">Sistem Parametrləri</div><div class="section-desc">Platform konfiqurasiyası · rollar · inteqrasiyalar · təhlükəsizlik</div></div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-header"><div class="card-title">Rollar & İcazələr</div></div>
+      <div class="lr"><div class="lr-ico kpi-i-gld">👑</div><div class="f1"><div class="h4">Super Administrator</div><div class="xs">Tam giriş · 2 nəfər</div></div><span class="badge b-gld">Tam</span></div>
+      <div class="lr"><div class="lr-ico kpi-i-teal">🧑‍💼</div><div class="f1"><div class="h4">Menecer</div><div class="xs">Əməliyyat + maliyyə · 5 nəfər</div></div><span class="badge b-teal">Geniş</span></div>
+      <div class="lr"><div class="lr-ico kpi-i-bl">⚙</div><div class="f1"><div class="h4">Texniki rəhbər</div><div class="xs">Texniki + IoT · 8 nəfər</div></div><span class="badge b-bl">Məhdud</span></div>
+      <div class="lr"><div class="lr-ico kpi-i-grn">🛡</div><div class="f1"><div class="h4">Təhlükəsizlik</div><div class="xs">CCTV + giriş · 14 nəfər</div></div><span class="badge b-grn">Məhdud</span></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Təhlükəsizlik & İnteqrasiya</div></div>
+      <div class="flex jb ac mb16"><div><div class="h4">İki faktorlu autentifikasiya (2FA)</div><div class="xs">Bütün admin hesabları üçün</div></div><div class="tog on" onclick="this.classList.toggle('on')"><div class="tog-th"></div></div></div>
+      <div class="flex jb ac mb16"><div><div class="h4">Audit jurnalı</div><div class="xs">Bütün əməliyyatların qeydi</div></div><div class="tog on" onclick="this.classList.toggle('on')"><div class="tog-th"></div></div></div>
+      <div class="flex jb ac mb16"><div><div class="h4">Avtomatik backup (gündəlik)</div><div class="xs">Şifrələnmiş bulud saxlama</div></div><div class="tog on" onclick="this.classList.toggle('on')"><div class="tog-th"></div></div></div>
+      <div class="flex jb ac"><div><div class="h4">Ödəniş şlüzü (Pasha · Kapital)</div><div class="xs">PCI-DSS sertifikatlı</div></div><span class="badge b-grn">Qoşulu</span></div>
+    </div>
+  </div>
+</section>
+  </main>
+</div>
+</div>
+
+<!-- ═══════════ MODALS ═══════════ -->
+<div class="modal-bg" id="modal-addResident">
+  <div class="modal">
+    <div class="modal-head"><div class="h2">Yeni Sakin Əlavə Et</div><button class="modal-x" onclick="closeModal('addResident')">✕</button></div>
+    <div class="modal-body">
+      <div class="g2 mb16"><div><label class="lbl">Ad</label><input class="inp" placeholder="Adı"></div><div><label class="lbl">Soyad</label><input class="inp" placeholder="Soyadı"></div></div>
+      <div class="g2 mb16"><div><label class="lbl">Mənzil</label><input class="inp" placeholder="Məs: B Blok, 14"></div><div><label class="lbl">Status</label><select class="inp"><option>Sahib</option><option>Kirayəçi</option></select></div></div>
+      <div class="g2 mb16"><div><label class="lbl">Telefon</label><input class="inp" placeholder="+994 __ ___ __ __"></div><div><label class="lbl">Email</label><input class="inp" placeholder="email@example.com"></div></div>
+      <div class="mb20"><label class="lbl">Ailə üzvlərinin sayı</label><input class="inp" type="number" placeholder="4"></div>
+      <div class="flex g10 je"><button class="btn btn-outline" onclick="closeModal('addResident')">Ləğv et</button><button class="btn btn-primary" onclick="closeModal('addResident');rmsToast('◉','Sakin','Yeni sakin uğurla əlavə edildi')">Yadda saxla</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-createEvent">
+  <div class="modal">
+    <div class="modal-head"><div class="h2">Amfiteatr Tədbiri Yarat</div><button class="modal-x" onclick="closeModal('createEvent')">✕</button></div>
+    <div class="modal-body">
+      <div class="mb16"><label class="lbl">Tədbir adı</label><input class="inp" placeholder="Məs: Klassik Musiqi Gecəsi"></div>
+      <div class="g2 mb16"><div><label class="lbl">Tarix</label><input class="inp" type="date"></div><div><label class="lbl">Başlama vaxtı</label><input class="inp" type="time"></div></div>
+      <div class="g2 mb16"><div><label class="lbl">Plan</label><select class="inp"><option>Günlük</option><option>Həftəlik abunə</option></select></div><div><label class="lbl">Standart qiymət (₼)</label><input class="inp" placeholder="25"></div></div>
+      <div class="mb20"><label class="lbl">VIP qiymət (₼)</label><input class="inp" placeholder="50"></div>
+      <div class="flex g10 je"><button class="btn btn-outline" onclick="closeModal('createEvent')">Ləğv et</button><button class="btn btn-primary" onclick="closeModal('createEvent');rmsToast('🎫','Tədbir','Tədbir yaradıldı və satışa çıxarıldı')">Yarat & Yayımla</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- command palette -->
+<div class="modal-bg" id="cmdPal" style="align-items:flex-start;padding-top:12vh">
+  <div class="modal" style="max-width:520px">
+    <div style="padding:6px 16px;border-bottom:1px solid var(--line)"><input id="cmdInp" class="inp" style="border:none;font-size:15px;padding:14px 6px" placeholder="Səhifə axtar..." oninput="fCmd()" onkeydown="kCmd(event)"></div>
+    <div id="cmdList" style="padding:8px;max-height:340px;overflow-y:auto"></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* ───── NAVIGATION ───── */
+const titles={dashboard:['İdarə Paneli','Real-time icmal'],residents:['Sakinlər','2,297 aktiv sakin'],apartments:['Mənzillər','2,340 vahid · 6 blok'],staff:['Personal','68 işçi · növbə planlaması'],utilities:['Komunal Ödənişlər','İzləmə və hesablaşma'],parking:['Smart Parkinq','IoT sensorlar · ANPR'],maintenance:['Texniki Xidmət','İş əmrləri · yönləndirmə'],visitors:['Ziyarətçi & QR','Rəqəmsal keçid'],sports:['İdman & Rezervasiya','Meydança idarəetmə'],amphi:['Amfiteatr & Biletlər','Tədbir · oturacaq planı'],pool:['Hovuz & SPA','Rezervasiya nəzarəti'],community:['İcma & Tədbirlər','Elanlar · sorğular'],edu:['Məktəb & Bağça','Uşaqların qeydiyyatı'],security:['Təhlükəsizlik & CCTV','148 kamera · biometrika'],iot:['IoT & Smart Cihazlar','Telemetriya · enerji'],finance:['Maliyyə Hesabatı','Gəlir · xərc · mənfəət'],ai:['AI Mərkəzi','Proqnoz · anomaliya'],reports:['Hesabatlar','Tam analitika'],settings:['Parametrlər','Konfiqurasiya']};
+function nav(id,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(el)el.classList.add('active');else{const t=document.querySelector('[onclick*="nav(\''+id+'\'"]');if(t)t.classList.add('active');}
+  const t=titles[id]||['',''];document.getElementById('pageTitle').textContent=t[0];document.getElementById('pageSub').textContent='Mayak Residence · '+t[1];
+  window.scrollTo({top:0,behavior:'smooth'});closeSidebar();
+}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sbBackdrop').classList.toggle('show')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sbBackdrop').classList.remove('show')}
+
+/* ───── MODALS ───── */
+function openModal(id){document.getElementById('modal-'+id).classList.add('show')}
+function closeModal(id){document.getElementById('modal-'+id).classList.remove('show')}
+document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+
+/* ───── TOAST ───── */
+function rmsToast(ico,t,d){
+  const w=document.getElementById('toastWrap');
+  const el=document.createElement('div');el.className='toast';
+  el.innerHTML='<div class="toast-ico">'+ico+'</div><div><div class="toast-t">'+t+'</div><div class="toast-d">'+d+'</div></div>';
+  w.appendChild(el);
+  setTimeout(()=>{el.style.transition='all .3s';el.style.opacity='0';el.style.transform='translateX(40px)';setTimeout(()=>el.remove(),300)},3400);
+}
+
+/* ───── COMMAND PALETTE ───── */
+const cmdItems=Object.keys(titles).map(k=>({id:k,name:titles[k][0]}));
+function openCmd(){document.getElementById('cmdPal').classList.add('show');setTimeout(()=>document.getElementById('cmdInp').focus(),80);renderCmd('')}
+function closeCmd(){document.getElementById('cmdPal').classList.remove('show');document.getElementById('cmdInp').value=''}
+function fCmd(){renderCmd(document.getElementById('cmdInp').value)}
+function renderCmd(q){
+  const list=document.getElementById('cmdList');
+  const f=cmdItems.filter(i=>i.name.toLowerCase().includes(q.toLowerCase()));
+  list.innerHTML=f.map(i=>'<div class="nav-item" style="color:var(--ink2);margin:0" onclick="nav(\''+i.id+'\');closeCmd()"><span class="nav-ico" style="color:var(--teal)">▸</span>'+i.name+'</div>').join('')||'<div class="sm tc" style="padding:18px">Nəticə yoxdur</div>';
+}
+function kCmd(e){if(e.key==='Escape')closeCmd();if(e.key==='Enter'){const f=cmdItems.filter(i=>i.name.toLowerCase().includes(document.getElementById('cmdInp').value.toLowerCase()));if(f[0]){nav(f[0].id);closeCmd()}}}
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();openCmd()}});
+
+/* ───── DATA RENDER ───── */
+// residents
+const residents=[['Aysel Quliyeva','B Blok, 14','Sahib','grn','✓','₼0','4'],['Elçin Məmmədov','A Blok, 22','Sahib','grn','✓','₼120','3'],['Nigar Hüseynova','C Blok, 8','Kirayəçi','bl','✓','₼0','2'],['Rauf Səfərov','D Blok, 31','Sahib','amb','⏳','₼340','5'],['Leyla Əliyeva','B Blok, 5','Sahib','grn','✓','₼0','3'],['Murad Cəfərov','A Blok, 17','Kirayəçi','grn','✓','₼60','1'],['Səbinə Rəhimli','E Blok, 12','Sahib','grn','✓','₼0','4'],['Tural Bayramov','C Blok, 27','Sahib','rd','✕','₼580','2']];
+document.getElementById('resTable').innerHTML=residents.map(r=>`<tr><td><div class="flex ac g10"><div class="av" style="width:34px;height:34px;font-size:12px">${r[0].split(' ').map(x=>x[0]).join('')}</div><span class="tp">${r[0]}</span></div></td><td class="mono">${r[1]}</td><td><span class="badge b-${r[2]==='Sahib'?'teal':'bl'}">${r[2]}</span></td><td><span class="badge b-${r[3]}">${r[4]} ${r[3]==='grn'?'Təsdiq':r[3]==='amb'?'Gözləyir':'Rədd'}</span></td><td class="${r[5]==='₼0'?'grn':'rd'} fw6">${r[5]}</td><td>${r[6]} nəfər</td><td><button class="btn btn-outline btn-xs" onclick="rmsToast('◉','Sakin','${r[0]} profili açıldı')">Bax</button></td></tr>`).join('');
+
+// blocks
+const blocks=[['A Blok',420,398,'teal'],['B Blok',390,372,'teal'],['C Blok',410,356,'amb'],['D Blok',380,360,'teal'],['E Blok',360,342,'teal'],['F Blok',380,290,'amb']];
+document.getElementById('blockCards').innerHTML=blocks.map(b=>{const p=Math.round(b[2]/b[1]*100);return `<div class="card hover"><div class="flex jb ac mb16"><div class="kpi-ico kpi-i-${b[3]}">⌂</div><span class="badge b-${b[3]}">${p}% dolu</span></div><div class="h3 mb4">${b[0]}</div><div class="sm mb16">${b[2]} / ${b[1]} vahid məskunlaşmış</div><div class="prog"><div class="pf ${b[3]==='amb'?'pf-amb':''}" style="width:${p}%"></div></div></div>`}).join('');
+
+// staff
+const staff=[['Kamran Vəliyev','Texniki','grn','Növbədə','4.9'],['Nərmin Əhmədova','Resepşn','grn','Növbədə','4.8'],['Elşən Qədirov','Təhlükəsizlik','bl','Növbədə','4.6'],['Aytən Süleymanlı','Təmizlik','amb','Fasilə','4.7'],['Vüqar Məmmədli','Texniki','grn','Növbədə','4.5'],['Günel Rəhimova','Bağban','gy','Növbədənkənar','4.8']];
+document.getElementById('staffTable').innerHTML=staff.map(s=>`<tr><td><div class="flex ac g10"><div class="av av-gold" style="width:32px;height:32px;font-size:11px">${s[0].split(' ').map(x=>x[0]).join('')}</div><span class="tp">${s[0]}</span></div></td><td>${s[1]}</td><td><span class="badge b-${s[2]==='gy'?'gray':s[2]}"><span class="dot d-${s[2]}"></span>${s[3]}</span></td><td class="fw6">★ ${s[4]}</td></tr>`).join('');
+
+// utility table
+const util=[['B Blok, 14','Aysel Q.','Oktyabr','₼124','grn','Ödənildi'],['A Blok, 22','Elçin M.','Oktyabr','₼138','amb','Gözləyir'],['C Blok, 8','Nigar H.','Oktyabr','₼102','grn','Ödənildi'],['D Blok, 31','Rauf S.','Oktyabr','₼156','rd','Gecikib'],['B Blok, 5','Leyla Ə.','Oktyabr','₼118','grn','Ödənildi'],['C Blok, 27','Tural B.','Oktyabr','₼144','rd','Gecikib']];
+document.getElementById('utilTable').innerHTML=util.map(u=>`<tr><td class="tp mono">${u[0]}</td><td>${u[1]}</td><td>${u[2]}</td><td class="fw6">${u[3]}</td><td><span class="badge b-${u[4]}">${u[5]}</span></td><td><button class="btn btn-outline btn-xs" onclick="rmsToast('🧾','Faktura','${u[0]} fakturası açıldı')">Detal</button></td></tr>`).join('');
+
+// maintenance
+const maint=[['#1042','Lift dayanıb','B Blok / lobbi','Lift','rd','Kritik','Təyin et'],['#1041','Su sızması','A2, mənzil 14','Santexnika','amb','Orta','Kamran V.'],['#1040','İşıq nasazlığı','C Blok / dəhliz','Elektrik','bl','İcrada','Vüqar M.'],['#1039','Qapı bağlanmır','D Blok girişi','Mexanika','amb','Orta','Təyin et'],['#1038','İstilik zəif','C Blok, 27','İstilik','bl','İcrada','Kamran V.']];
+document.getElementById('maintTable').innerHTML=maint.map(m=>`<tr><td class="mono tp">${m[0]}</td><td class="tp">${m[1]}</td><td>${m[2]}</td><td><span class="badge b-gray">${m[3]}</span></td><td><span class="badge b-${m[4]}">${m[5]}</span></td><td>${m[6]==='Təyin et'?'<span class="mut">—</span>':m[6]}</td><td>${m[6]==='Təyin et'?'<button class="btn btn-primary btn-xs" onclick="rmsToast(\'⚙\',\'Yönləndirildi\',\'İş əmri personala təyin edildi\')">Yönləndir</button>':'<button class="btn btn-outline btn-xs">İzlə</button>'}</td></tr>`).join('');
+
+// visitors
+const vis=[['11:42','Murad Əliyev','B Blok, 14','Ana qapı','grn','Daxil oldu'],['11:20','Çatdırılma — Wolt','A Blok, 22','Servis','grn','Daxil oldu'],['10:55','Səfər Quliyev','C Blok, 8','Ana qapı','amb','Gözləyir'],['10:30','Taksi — Bolt','D Blok, 31','Parkinq','grn','Daxil oldu']];
+document.getElementById('visTable').innerHTML=vis.map(v=>`<tr><td class="mono">${v[0]}</td><td class="tp">${v[1]}</td><td>${v[2]}</td><td>${v[3]}</td><td><span class="badge b-${v[4]}">${v[5]}</span></td></tr>`).join('');
+
+// sport cards
+const sports=[['Futbol Meydançası','⚽','teal','3 / 4 dolu','₼40/saat'],['Tennis Kortu','🎾','grn','2 / 3 dolu','₼30/saat'],['Basketbol','🏀','amb','1 / 2 dolu','₼25/saat'],['Voleybol','🏐','bl','Boş','₼25/saat']];
+document.getElementById('sportCards').innerHTML=sports.map(s=>`<div class="card hover"><div class="flex jb ac mb16"><div class="kpi-ico kpi-i-${s[2]}" style="font-size:22px">${s[1]}</div></div><div class="h3 mb4">${s[0]}</div><div class="sm mb12">${s[3]}</div><div class="flex jb ac"><span class="badge b-teal">${s[4]}</span><button class="btn btn-ghost btn-xs" onclick="rmsToast('${s[1]}','${s[0]}','Cədvəl açıldı')">Cədvəl</button></div></div>`).join('');
+
+// sport table
+const sportT=[['18:00','Futbol Meydançası','Elçin M.','90 dəq','₼60','grn'],['19:00','Tennis Kortu','Aysel Q.','60 dəq','₼30','grn'],['20:00','Basketbol','Tural B.','60 dəq','₼25','amb'],['21:00','Futbol Meydançası','Murad C.','60 dəq','₼40','grn']];
+document.getElementById('sportTable').innerHTML=sportT.map(s=>`<tr><td class="mono">${s[0]}</td><td class="tp">${s[1]}</td><td>${s[2]}</td><td>${s[3]}</td><td class="fw6">${s[4]}</td><td><span class="badge b-${s[5]}">${s[5]==='grn'?'Ödənildi':'Gözləyir'}</span></td></tr>`).join('');
+
+// events
+const events=[['Caz Gecəsi','🎷','28 Okt · 20:00','312/480','grn'],['Klassik Musiqi','🎻','5 Noy · 19:00','148/480','bl'],['Stand-up Komediya','🎭','12 Noy · 21:00','89/480','bl'],['Uşaq Teatrı','🎪','18 Noy · 15:00','204/480','amb']];
+document.getElementById('eventList').innerHTML=events.map(e=>`<div class="flex g14 ac" style="padding:13px;background:var(--teal-tint);border-radius:var(--r-md)"><div class="kpi-ico kpi-i-pur">${e[1]}</div><div class="f1"><div class="h4">${e[0]}</div><div class="xs">${e[2]} · ${e[3]} bilet satıldı</div></div><span class="badge b-${e[4]}">${e[4]==='grn'?'Satışda':e[4]==='bl'?'Açıq':'Az yer'}</span></div>`).join('');
+
+// seat map admin
+function buildSeats(target,interactive){
+  const rows='ABCDEFGH';let html='';
+  for(let r=0;r<8;r++){html+='<div class="seat-row">';
+    for(let s=1;s<=14;s++){
+      let cls='seat-free';const rnd=Math.random();
+      if(r<2)cls='seat-vip';else if(rnd<0.4)cls='seat-sold';
+      html+=`<button class="seat ${cls}" ${interactive&&cls!=='seat-sold'?`onclick="selectSeat(this)"`:''} ${cls==='seat-sold'?'disabled':''}>${rows[r]}${s}</button>`;
+    }html+='</div>';
+  }
+  document.getElementById(target).innerHTML=html;
+}
+buildSeats('seatMapAdmin',false);
+
+// parking
+function buildParking(){
+  let html='';
+  for(let i=1;i<=60;i++){
+    const rnd=Math.random();let cls='pk-free',id='P'+i;
+    if(i%12===0){cls='pk-ev';id='EV'+i}
+    else if(rnd<0.7)cls='pk-taken';
+    else if(rnd>0.92){cls='pk-res'}
+    html+=`<div class="pk-s ${cls}" onclick="rmsToast('⊡','Parkinq','${id} — ${cls==='pk-free'?'Boş':cls==='pk-ev'?'EV şarj':cls==='pk-res'?'Rezerv':'Tutulmuş'}')">${id}</div>`;
+  }
+  document.getElementById('pkGrid').innerHTML=html;
+}
+function randomizeParking(){buildParking();rmsToast('⟳','Parkinq','Sensor məlumatları yeniləndi')}
+buildParking();
+
+// charts
+function bars(target,data,alt){
+  const max=Math.max(...data.flat());
+  document.getElementById(target).innerHTML=data[0].map((_,i)=>{
+    let cols='';
+    cols+=`<div class="bar" style="height:0" data-h="${data[0][i]/max*100}"></div>`;
+    if(data[1])cols+=`<div class="bar alt" style="height:0" data-h="${data[1][i]/max*100}"></div>`;
+    return `<div class="bar-col"><div style="display:flex;gap:3px;width:100%;height:100%;align-items:flex-end;justify-content:center">${cols}</div><div class="bar-lbl">${labels[i]}</div></div>`;
+  }).join('');
+}
+const labels=['May','İyn','İyl','Avq','Sen','Okt','Noy','Dek','Yan','Fev','Mar','Apr'];
+const lab6=['May','İyn','İyl','Avq','Sen','Okt'];
+// revenue 12mo
+document.getElementById('revBars').innerHTML=labels.map((l,i)=>{const h1=[55,62,58,70,75,82,68,72,60,65,70,78][i],h2=[20,25,22,28,30,34,26,28,22,24,28,30][i];return `<div class="bar-col"><div style="display:flex;gap:3px;width:100%;height:100%;align-items:flex-end;justify-content:center"><div class="bar" data-h="${h1}" style="height:0"></div><div class="bar alt" data-h="${h2}" style="height:0"></div></div><div class="bar-lbl">${l}</div></div>`}).join('');
+// iot 24h
+const iotData=[18,14,12,11,15,28,42,55,48,52,58,62,68,64,60,58,55,62,72,78,70,52,38,26];
+document.getElementById('iotBars').innerHTML=iotData.map((v,i)=>`<div class="bar-col"><div class="bar" data-h="${v/78*100}" style="height:0"></div><div class="bar-lbl">${i%4===0?i+'h':''}</div></div>`).join('');
+// finance 6mo
+document.getElementById('finBars').innerHTML=lab6.map((l,i)=>{const h1=[72,78,74,82,88,92][i],h2=[52,56,54,58,62,60][i];return `<div class="bar-col"><div style="display:flex;gap:3px;width:100%;height:100%;align-items:flex-end;justify-content:center"><div class="bar" data-h="${h1}" style="height:0"></div><div class="bar alt" data-h="${h2}" style="height:0"></div></div><div class="bar-lbl">${l}</div></div>`}).join('');
+
+// QR
+function makeQR(target){
+  let html='<div style="display:grid;grid-template-columns:repeat(13,1fr);gap:2px;width:100%;height:100%">';
+  for(let i=0;i<169;i++){const f=Math.random()>0.5;html+=`<div style="background:${f?'#144e51':'transparent'};border-radius:1px"></div>`}
+  html+='</div>';document.getElementById(target).innerHTML=html;
+}
+makeQR('qrBox');
+
+// camera grid
+const cams=['Lobbi · Ana giriş','A Blok · Dəhliz','B Blok · Parkinq','C Blok · Giriş','İdman Zalı','Hovuz Sahəsi','Amfiteatr','Mərkəzi Park'];
+document.getElementById('camGrid').innerHTML=cams.map((c,i)=>`<div class="cam" onclick="rmsToast('📹','Kamera','${c} — tam ekran')"><div class="cam-grid-bg"></div><div class="cam-tag">${c}</div><div class="cam-live"><span class="cam-rec"></span>CANLI</div><svg class="cam-fig" viewBox="0 0 18 34" fill="rgba(90,169,173,.4)"><circle cx="9" cy="6" r="5"/><rect x="3" y="13" width="12" height="18" rx="4"/></svg><div class="cam-ts" id="ts${i}">--:--:--</div></div>`).join('');
+
+// clock for cams
+function tick(){const d=new Date();const t=d.toTimeString().slice(0,8);cams.forEach((_,i)=>{const el=document.getElementById('ts'+i);if(el)el.textContent=t});}
+setInterval(tick,1000);tick();
+
+// animate bars on load
+function animBars(){document.querySelectorAll('.bar').forEach((b,i)=>{setTimeout(()=>{b.style.height=b.dataset.h+'%'},i*18)})}
+setTimeout(animBars,200);
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeSidebar()});
+</script>
+</body>
+</html>
